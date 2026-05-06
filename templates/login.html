@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Login</h1>
+
+    <!-- MENSAJE DE ERROR -->
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form action="/" method="POST">
+
+        <div class="caja_input">
+            <label>Usuario</label>
+            <input type="text" name="username" required>
+        </div>
+
+        <div class="caja_input">
+            <label>Contraseña</label>
+
+            <div class="password_box">
+                <input type="password" name="password" id="password" required>
+                <button type="button" id="ver_password">👁</button>
+            </div>
+        </div>
+
+        <button id="btn_entrar" type="submit">Entrar</button>
+
+    </form>
+
+    <!-- REGISTRO -->
+    <div class="registro">
+        <p>¿No tienes cuenta?</p>
+        <a href="/registro_usuario">Crear cuenta</a>
+    </div>
+
+</div>
+
+</body>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg, #2D2C5D, #6C63FF);
+    font-family:Times New Roman;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0px 10px 30px rgba(0,0,0,0.2);
+    width:320px;
+    text-align:center;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.caja_input{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+.password_box{
+    display:flex;
+    width:100%;
+}
+
+.password_box input{
+    flex:1;
+}
+
+.password_box button{
+    background:#ddd;
+    border:none;
+    padding:0 10px;
+    cursor:pointer;
+}
+
+#btn_entrar{
+    background:#2D2C5D;
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#btn_entrar:hover{
+    background:#1f1e45;
+}
+
+.error{
+    background:#f8d7da;
+    color:#721c24;
+    padding:10px;
+    border-radius:5px;
+    margin-bottom:15px;
+}
+
+.registro{
+    margin-top:20px;
+}
+
+.registro a{
+    text-decoration:none;
+    color:#6C63FF;
+    font-weight:bold;
+}
+
+</style>
+
+<script>
+let ver = false;
+const input_password = document.getElementById('password');
+const btn = document.getElementById('ver_password');
+
+btn.addEventListener('click', () => {
+    if(!ver){
+        input_password.type = "text";
+        btn.innerText = "🙈";
+        ver = true;
+    } else {
+        input_password.type = "password";
+        btn.innerText = "👁";
+        ver = false;
+    }
+});
+</script>
+
+</html>
